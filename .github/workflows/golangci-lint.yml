@@ -1,3 +1,8 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 1 optimization:
+# - [MEDIUM] Add concurrency group to "golangci-lint.yml"
+# Estimated savings: ~2 min/run
+#
 ---
 # This action is synced from https://github.com/prometheus/prometheus
 name: golangci-lint
@@ -15,6 +20,10 @@ on:
     tags: ['v*']
   pull_request:
 
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 permissions:  # added using https://github.com/step-security/secure-repo
   contents: read
 
